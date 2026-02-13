@@ -84,9 +84,11 @@ function finalMessage(location) {
 }
 
 function databaseWrite(answer, selectedLocation) {
+    const today = new Date();
     db.ref('/response/').push({
     "answer": answer,
     "location": selectedLocation,
-    "timestamp": Date.now()
+    "timestamp": today.toLocaleString()
   });
 }
+
